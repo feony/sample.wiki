@@ -19,8 +19,8 @@ h3. @Data@ — рабочая структура данных
 | @boolean@ | @changed()@ | Возвращает @true@ если в структуре есть хоть одно поле, значение которого было изменено относительно исходного состояния. |
 | @boolean@ | @changed(anker)@ | Возвращает @true@ если значение указанного поля было изменено и отличается от исходного значения. |
 
-<pre><code class="java">
-class Data<O> extends RData {
+<pre><code class="java"
+>class Data<O> extends RData {
   <T> void set(Anker<O,T> field, T value);
   <T>  T   src(Anker<O,T> field);
   boolean changed();
@@ -29,8 +29,8 @@ class Data<O> extends RData {
 
 h3. @Anker@ — метка поля данных
 
-<pre><code class="java">
-class Anker<O,T> {
+<pre><code class="java"
+>class Anker<O,T> {
   int    index; // индекс хранимого значения в Data контейнере
   Type<T> type; // описание типа данных и различных правил, проверок, границ
   Keep    keep; // описание контейнера/накопителя
@@ -40,8 +40,8 @@ class Anker<O,T> {
 
 h3. @Scheme@ — объект описания Data структуры данных
 
-<pre><code class="java">
-class Scheme<O> {
+<pre><code class="java"
+>class Scheme<O> {
   Anker[] field; // массив якорей (полей) структуры данных
   String name; // имя структуры данных
   String description; // описание структуры данных
@@ -51,8 +51,8 @@ h3. @Couple@ — соединение Data структуры с источни�
 
 +Проблема+ такого разделения, что при простейшем описании придётся описывать сразу две структуры: и схему, и соединитель. Но есть и плюсы: _(1)_ можно описать схему вообще ни к чему её не привязывая, _(2)_ соединитель с каждым типом источника может быть особенным (@sql@, @xml@ и др.). Надо придумать, как махом описать обе структуры. Можно попробовать сделать какой-то гибридный @Builder@. Т.к. каждый @Union@ должен содержать в себе @Scheme@, то в @Builder@ можно передать его уже готовый, а можно построить прямо в нём. В результате создастся новый @Union@ с новым @Scheme@ внутри него.
 
-<pre><code class="java">
-class Couple<O> {
+<pre><code class="java"
+>class Couple<O> {
   Scheme<O> scheme; // схема структуры данных
   TypeEx[]  type  ; // расширенный тип данных, описывает связь между значением в БД и структуре
 }</code></pre>
